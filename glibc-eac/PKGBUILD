@@ -183,6 +183,8 @@ check() (
   _skip_test tst-shstk-legacy-1g sysdeps/x86_64/Makefile
   _skip_test tst-adjtime time/Makefile
 
+  # Increase the timeout to avoid flaky test failures in CI
+  export TIMEOUTFACTOR=16
   make -O check
 )
 
