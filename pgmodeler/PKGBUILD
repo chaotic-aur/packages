@@ -2,7 +2,7 @@
 
 _pkgname="pgmodeler"
 pkgname="$_pkgname"
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="An open source CASE tool for modeling PostgreSQL databases"
 url="https://github.com/nullptrlabs/pgmodeler"
@@ -23,7 +23,7 @@ makedepends=(
 _pkgsrc="$pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$pkgname-$pkgver.$_pkgext"::"$url/archive/v${pkgver}.$_pkgext")
-sha256sums=('074a9a508d5c8415464ab5c37bb8d1a9d511e23daa2ba15a4a05feb84463754a')
+sha256sums=('a9ce089ee1567589d866e94d5c731b833e5f3b217939fd4413d3acaba8f8473f')
 
 build() {
   cd "$_pkgsrc"
