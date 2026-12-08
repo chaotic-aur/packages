@@ -1,6 +1,6 @@
 pkgbase = azahar-git
 	pkgdesc = A 3DS emulator
-	pkgver = 2126.2.r73.gf570b53
+	pkgver = 2127.1.r20.g1de79fa
 	pkgrel = 1
 	url = https://github.com/azahar-emu/azahar
 	arch = x86_64
