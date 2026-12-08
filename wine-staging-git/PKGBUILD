@@ -8,7 +8,7 @@ _skip_patches=(
 
 _pkgname="wine"
 pkgname="$_pkgname-staging-git"
-pkgver=10.8.r58.ga550040
+pkgver=11.23.r161.g9375e13
 pkgrel=1
 pkgdesc="A compatibility layer for running Windows programs"
 url="https://gitlab.winehq.org/wine/wine"
@@ -71,12 +71,10 @@ backup=("usr/lib/binfmt.d/wine.conf")
 provides=(
   "wine=${pkgver%%.g*}"
   "wine-staging=${pkgver%%.g*}"
-  "wine-staging-wow64=${pkgver%%.g*}"
 )
 conflicts=(
   'wine'
   'wine-staging'
-  'wine-staging-wow64'
 )
 
 _pkgsrc="$_pkgname"

@@ -1,6 +1,6 @@
 pkgbase = wine-git
 	pkgdesc = A compatibility layer for running Windows programs
-	pkgver = 10.8.r58.ga550040
+	pkgver = 11.23.r161.g9375e13
 	pkgrel = 1
 	url = https://gitlab.winehq.org/wine/wine
 	arch = x86_64
@@ -47,10 +47,8 @@ pkgbase = wine-git
 	optdepends = cups
 	optdepends = samba
 	optdepends = sane
-	provides = wine=10.8.r58
-	provides = wine-wow64=10.8.r58
+	provides = wine=11.23.r161
 	conflicts = wine
-	conflicts = wine-wow64
 	options = staticlibs
 	options = !lto
 	backup = usr/lib/binfmt.d/wine.conf

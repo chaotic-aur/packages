@@ -2,7 +2,7 @@
 
 _pkgname="wine"
 pkgname="$_pkgname-git"
-pkgver=10.8.r58.ga550040
+pkgver=11.23.r161.g9375e13
 pkgrel=1
 pkgdesc="A compatibility layer for running Windows programs"
 url="https://gitlab.winehq.org/wine/wine"
@@ -62,14 +62,8 @@ done
 options=(staticlibs !lto)
 backup=("usr/lib/binfmt.d/wine.conf")
 
-provides=(
-  "wine=${pkgver%%.g*}"
-  "wine-wow64=${pkgver%%.g*}"
-)
-conflicts=(
-  'wine'
-  'wine-wow64'
-)
+provides=("wine=${pkgver%%.g*}")
+conflicts=('wine')
 
 _pkgsrc="$_pkgname"
 source=(
