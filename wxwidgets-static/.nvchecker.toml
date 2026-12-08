@@ -1,4 +1,5 @@
 [wxwidgets-static]
 source = "git"
 git = "https://github.com/wxWidgets/wxWidgets.git"
+include_regex = 'v[\d.]+'
 prefix = "v"
