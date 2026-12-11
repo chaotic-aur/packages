@@ -1,0 +1,25 @@
+pkgbase = pcsx-redux-git
+	pkgdesc = Yet another fork of PCSX
+	pkgver = r10174.746ba4a
+	pkgrel = 1
+	url = https://github.com/grumpycoders/pcsx-redux
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = git
+	makedepends = imagemagick
+	depends = capstone
+	depends = curl
+	depends = ffmpeg
+	depends = fmt
+	depends = freetype2
+	depends = libuv
+	depends = md4c
+	depends = sdl3
+	depends = zlib
+	provides = pcsx-redux
+	conflicts = pcsx-redux
+	options = !lto
+	source = pcsx-redux::git+https://github.com/grumpycoders/pcsx-redux.git
+	sha256sums = SKIP
+
+pkgname = pcsx-redux-git

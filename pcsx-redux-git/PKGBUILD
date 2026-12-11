@@ -1,0 +1,58 @@
+# Maintainer: aur.chaotic.cx
+
+_pkgname="pcsx-redux"
+pkgname="$_pkgname-git"
+pkgver=r10174.746ba4a
+pkgrel=1
+pkgdesc="Yet another fork of PCSX"
+url="https://github.com/grumpycoders/pcsx-redux"
+license=('GPL-2.0-only')
+arch=('x86_64')
+
+depends=(
+  'capstone'
+  'curl'
+  'ffmpeg'
+  'fmt'
+  'freetype2'
+  'libuv'
+  'md4c'
+  'sdl3'
+  'zlib'
+)
+makedepends=(
+  'git'
+  'imagemagick'
+)
+
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+
+options=('!lto')
+
+_pkgsrc="$_pkgname"
+source=("$_pkgsrc"::"git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_pkgsrc"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  cd "$_pkgsrc"
+  git submodule update --init --recursive --depth=1
+
+  sed -i 's/convert/magick convert/g' Makefile
+}
+
+build() {
+  cd "$_pkgsrc"
+  make
+}
+
+package() {
+  cd "$_pkgsrc"
+  mkdir -pm755 "$pkgdir/usr"
+  make DESTDIR="$pkgdir/usr" install
+}
