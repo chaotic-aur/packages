@@ -1,13 +1,32 @@
 url="https://github.com/xbmc/xbmc"
 
-makedepends=(${makedepends[@]//jdk*/})
-makedepends=(${makedepends[@]//java-runtime*/})
-makedepends+=('java-runtime<=21')
-
 _renderer=gl
+makedepends+=(libvdpau)
 
 pkgver() {
+  git_describe() {
+    git describe --long --tags --abbrev=7 --exclude='*[0-9][ab][0-9]*' --exclude='*rc*' \
+      | sed -E 's/^[^0-9]*//;s/([^-]*-g)/r\1/;s/-[A-Za-z]+(-r)/\1/;s/-/./g'
+  }
+
   cd "$_gitname"
-  git describe --long --tags --abbrev=7 --exclude='*[0-9][ab][0-9]*' --exclude='*rc*' \
-    | sed -E 's/^[^0-9]*//;s/([^-]*-g)/r\1/;s/-[A-Za-z]+(-r)/\1/;s/-/./g'
+  local _pkgver=$(git_describe)
+  local _major=$(grep -Pom1 '^VERSION_MAJOR\s*\K[0-9]+$' version.txt)
+  local _minor=$(grep -Pom1 '^VERSION_MINOR\s*\K[0-9]+$' version.txt)
+
+  if [ "${_pkgver%%.r*}" != "$_major.$_minor" ]; then
+    local _file _regex _hash _ver
+    _file="version.txt"
+    _regex='VERSION_MAJOR[[:space:]]*([0-9]+)$'
+    read -r _hash _ver < <(
+      NL=$(awk -v regex="$_regex" '$0 ~ regex { print NR; exit }' "$_file")
+      git blame -L "$NL,+1" -- "$_file" \
+        | sed -E -e 's&^([0-9a-f]+).*'"${_regex}"'.*$&\1 \2&'
+    )
+
+    git tag -f "${_ver}-Chaotic" "$_hash"
+    git_describe
+  else
+    echo "$_pkgver"
+  fi
 }
