@@ -1,0 +1,17 @@
+caur_add_deps() {
+  local -A seen=()
+  local dep
+  local -a result=()
+
+  for dep in "${depends[@]}" "$@"; do
+    dep=${dep%%[<>=!]*}
+    [[ ${seen[$dep]} ]] && continue
+    seen[$dep]=1
+    result+=("$dep")
+  done
+
+  depends=("${result[@]}")
+}
+
+caur_add_deps python-aiofiles python-aiohttp
+unset -f caur_add_deps
