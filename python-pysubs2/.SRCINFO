@@ -1,16 +1,18 @@
 pkgbase = python-pysubs2
 	pkgdesc = A Python library for editing subtitle files
-	pkgver = 1.8.0
-	pkgrel = 2
-	url = https://pypi.org/project/pysubs2
+	pkgver = 1.9.1
+	pkgrel = 1
+	url = https://pysubs2.readthedocs.io
 	arch = any
 	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-timeout
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-setuptools
 	makedepends = python-wheel
-	depends = python
-	source = https://files.pythonhosted.org/packages/source/p/pysubs2/pysubs2-1.8.0.tar.gz
-	sha256sums = 3397bb58a4a15b1325ba2ae3fd4d7c214e2c0ddb9f33190d6280d783bb433b20
+	makedepends = python-hatchling
+	depends = python>=3.12
+	source = https://github.com/tkarabela/pysubs2/archive/refs/tags/1.9.1.tar.gz
+	sha256sums = 0f6c3229a67b9fff45434a05ec0970c06dedbcce7035a4e300d2038b80453b5b
 
 pkgname = python-pysubs2
