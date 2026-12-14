@@ -4,7 +4,7 @@ pkgname=dux-shell-git
 _pkgname=dux-shell
 _binname=dms
 pkgver=2.1.0.r99.g2447c29
-pkgrel=1
+pkgrel=2
 pkgdesc='Desktop shell for wayland compositors built with Quickshell & GO (git)'
 arch=(x86_64 aarch64)
 url="https://github.com/duxlabs-dev/$_pkgname"
@@ -72,6 +72,7 @@ package() {
   install -Dm0644 assets/dev.duxlabs.shell.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.desktop"
   install -Dm0644 assets/dev.duxlabs.shell.notepad.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.notepad.desktop"
   install -Dm0644 assets/dev.duxlabs.shell.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.duxlabs.shell.svg"
+  install -Dm0644 assets/polkit/dev.duxlabs.shell.rules "$pkgdir/usr/share/polkit-1/rules.d/dev.duxlabs.shell.rules"
 
   install -d "$pkgdir/usr/share/bash-completion/completions" \
     "$pkgdir/usr/share/zsh/site-functions" \
