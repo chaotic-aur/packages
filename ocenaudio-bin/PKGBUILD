@@ -2,7 +2,7 @@
 
 _pkgname="ocenaudio"
 pkgname="$_pkgname-bin"
-pkgver=3.22.3
+pkgver=3.22.4
 pkgrel=1
 pkgdesc="A fast, easy to use audio editor"
 url="https://www.ocenaudio.com/"
@@ -20,7 +20,7 @@ conflicts=("$_pkgname")
 options=('!debug' '!strip')
 
 source=("${_pkgname}_${pkgver}_x86_64.tar.zst"::"https://www.ocenaudio.com/downloads/index.php/ocenaudio_archlinux.pkg.tar.zst?version=v${pkgver}")
-sha256sums=('887416867973a832ec48e0ec012b5b9c7071dbe5070ba2c73bde06f9707b5fe8')
+sha256sums=('35949280ce07d9ef2f2137702d2d6bdaf3e6dc735439c73efe57798a1865ed20')
 
 package() {
   # files
