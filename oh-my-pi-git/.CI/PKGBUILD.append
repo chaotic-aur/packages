@@ -1,32 +1,5 @@
-# audiopus_sys builds bundled Opus via CMake with the Ninja generator
-# (see its build.rs), so `ninja` is required even though `cmake`/`make`
-# are present.
-makedepends+=('ninja')
-
-# Upstream AUR pkgver() glues the commit count to the hash (r0+hash -> r037eee71,
-# r3+hash -> r3d187249), so vercmp sorts tag builds above later commits.
-# Keep the `g`/count separator for monotonic versions.
-pkgver() {
-  cd "oh-my-pi"
-  git describe --tags --long --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
-}
-
-# Existing installs carry v17.3.5.r037eee71 (count-0, sorts high); a fixed-scheme
-# r3.gd187249 still sorts below it. Epoch forces the new build above everything.
+# Preserve upgrades from previously published packages.
 epoch=1
-
-# Keep the AUR's frozen Bun install so the compiler can resolve workspace imports.
-eval "_orig_$(declare -f prepare)"
-prepare() {
-  (_orig_prepare)
-  cd "oh-my-pi"
-
-  # Bun 1.4.0 bytecode compilation produces an omp binary that fails at startup:
-  # "SyntaxError: import.meta is only valid inside modules."
-  # Compile without bytecode so the bundle retains module semantics.
-  sed -i 's/bytecode: true,/bytecode: false,/' \
-    packages/coding-agent/scripts/compile-binary.ts
-}
 
 check() {
   "${srcdir}/oh-my-pi/packages/coding-agent/dist/omp" --version
