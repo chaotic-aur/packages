@@ -15,9 +15,11 @@ pkgver() {
 # r3.gd187249 still sorts below it. Epoch forces the new build above everything.
 epoch=1
 
+# Keep the AUR's frozen Bun install so the compiler can resolve workspace imports.
+eval "_orig_$(declare -f prepare)"
 prepare() {
+  (_orig_prepare)
   cd "oh-my-pi"
-  git submodule update --init --recursive
 
   # Bun 1.4.0 bytecode compilation produces an omp binary that fails at startup:
   # "SyntaxError: import.meta is only valid inside modules."
