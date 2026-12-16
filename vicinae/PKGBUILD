@@ -2,7 +2,7 @@
 
 _pkgname="vicinae"
 pkgname="$_pkgname"
-pkgver=0.31.1
+pkgver=0.31.2
 pkgrel=1
 pkgdesc="A focused launcher for your desktop"
 url="https://github.com/vicinaehq/vicinae"
@@ -39,7 +39,7 @@ makedepends=(
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext")
-sha256sums=('1a36fc40f0fa472fe20eb40f0aaa66dc83cf8947d5facbf8e1b9088722a828bc')
+sha256sums=('b7581eac665d6ddf706a7ce8c83408822c106ca557e0a601e17b2d95a62e5f4b')
 
 build() {
   local _cmake_options=(
