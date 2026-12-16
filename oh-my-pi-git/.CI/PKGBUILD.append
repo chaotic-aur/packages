@@ -1,3 +1,6 @@
+# The native build sets CMAKE_GENERATOR=Ninja for opusic-sys.
+makedepends+=('ninja')
+
 # Preserve upgrades from previously published packages.
 epoch=1
 
