@@ -3,6 +3,9 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 url="https://github.com/gatecat/nextpnr-xilinx"
 license=('ISC')
 
+# The Xilinx backend installs alongside nextpnr-git without sharing files.
+conflicts=()
+
 _DEVICES+=(
   "xc7z010clg400-1"
   "xc7z020clg400-1"
