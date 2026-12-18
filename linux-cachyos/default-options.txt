@@ -25,4 +25,6 @@
 : "${_autofdo:=no}"
 : "${_autofdo_profile_name:=}"
 : "${_propeller:=no}"
-: "${_propeller_profiles:=no}"
+: "${_propeller_profiles:=auto}"
+  [[ $_profile != */* ]] || _die "Use a profile filename beside the PKGBUILD: $_profile"
+    || _die "Missing, unreadable or empty profile beside the PKGBUILD: $_profile"
