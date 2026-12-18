@@ -1,4 +1,4 @@
-makedepends=(${makedepends[@]/jdk8-temurin/jdk17-openjdk})
+makedepends=(${makedepends[@]/jdk8-temurin/jdk17-openjdk} unzip zip)
 
 build() {
   export PATH="/usr/lib/jvm/java-17-openjdk/bin:$PATH"
