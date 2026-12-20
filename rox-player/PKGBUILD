@@ -1,7 +1,7 @@
 # Maintainer: Juniper <trixelit.alias@gmail.com>
 
 pkgname=rox-player
-pkgver=1.36.5
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Fast, composable music player written in rust (foobar2000 for the current year)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ conflicts=('rox-player-git')
 # symbol comes back undefined at the final link.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7029a591f0c95466124cd4df4820d08e7592dfc87f0a8cd14a74a81004f05dab')
+sha256sums=('09074b34310cdbd4d84e62dd428d5b9acd72c2189a1d44ce9e20a1ce36af70aa')
 
 prepare() {
   cd "rox-$pkgver"
@@ -88,4 +88,7 @@ package() {
   install -Dm644 "crates/rox/assets/app/rox.desktop" "$pkgdir/usr/share/applications/rox.desktop"
 
   install -Dm644 "crates/rox/assets/app/rox.png" "$pkgdir/usr/share/pixmaps/rox.png"
+
+  # File types: .roxw, .roxo, .roxp and .roxr open in rox
+  install -Dm644 "crates/rox/assets/app/com.zealsprince.rox.xml" "$pkgdir/usr/share/mime/packages/com.zealsprince.rox.xml"
 }
