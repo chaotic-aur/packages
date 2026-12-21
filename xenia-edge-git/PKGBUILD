@@ -4,7 +4,7 @@
 
 _pkgname="xenia-edge"
 pkgname="$_pkgname-git"
-pkgver=r10867.a0176d2
+pkgver=r11983.6d2e61c
 pkgrel=1
 pkgdesc="An experimental emulator for the Xbox 360"
 url="https://github.com/has207/xenia-edge"
@@ -22,7 +22,6 @@ makedepends=(
   git
   lld
   ninja
-  python
   shader-slang
 )
 
@@ -49,9 +48,11 @@ pkgver() {
 prepare() {
   cd "$_pkgsrc"
   git rm -r third_party/DirectX-Headers
-  git rm -r third_party/DirectXShaderCompiler
   git rm -r third_party/MoltenVK
+  git rm -r third_party/SPIRV-Cross
+  git rm -r third_party/cereal
   git rm -r third_party/metal-cpp
+  git rm -r third_party/spirv2air
   git submodule update --init --depth=1
 }
 
