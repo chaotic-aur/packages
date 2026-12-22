@@ -5,21 +5,45 @@ _update() {
   local _pkgver_old _response _url _sha _pkgver_dir _pkgver_new _regex
 
   printf '%s: Checking for updates...\n' "${_package}"
-  _pkgver_old=$(grep -Pom1 '_pkgver:=\S+::\K[\d.-]+' PKGBUILD)
+  _pkgver_old=$(
+    grep -Eo '_pkgver:=[^:]+::[0-9.-]+' PKGBUILD \
+      | sed 's/.*:://'
+  )
 
-  _response=$(curl -ssf "https://www.intel.com/content/www/us/en/download/684897/intel-software-development-emulator.html")
-  _response=$(sed -z 's/[\x0\n]/ /g;s/<[^/]/\n&/g;s/<\/\?span>//g' <<<"${_response:?}")
-  _url=$(grep -Pom1 'https://\S+lin.tar.xz(?=")' <<<"${_response:?}" | head -n 1)
-  _sha=$(grep -Pom1 'SHA512:\s*\K[a-f0-9]{128}' <<<"${_response:?}" | head -n 1)
+  _response=$(
+    curl -ssf "https://www.intel.com/content/www/us/en/download/684897/intel-software-development-emulator.html" \
+      | tr '\n\r' ' ' \
+      | sed 's/<[^/]/\n&/g;s/<\/\?span>//g'
+  )
+  _url=$(
+    echo "${_response:?}" \
+      | grep -Eo 'https://[^"]+lin\.tar\.xz' \
+      | head -n 1
+  )
+  _sha=$(
+    echo "${_response:?}" \
+      | grep -Eo 'SHA512:\s*[a-f0-9]{128}' \
+      | sed 's/^SHA512:\s*//' \
+      | head -n 1
+  )
 
-  _pkgver_dir=$(grep -Pom1 '/\K[0-9]+(?=/)' <<<"${_url:?}")
-  _pkgver_new=$(grep -Pom1 '/sde-external-\K[0-9\.-]+(?=-lin\.tar\.xz)' <<<"${_url:?}")
+  _pkgver_dir=$(
+    echo "${_url:?}" \
+      | grep -Eo '/[0-9]+/' \
+      | sed 's|^/||;s|/$||'
+  )
+
+  _pkgver_new=$(
+    echo "${_url:?}" \
+      | grep -Eo '/sde-external-[0-9.-]+-lin\.tar\.xz' \
+      | sed 's|^/sde-external-||;s|-lin\.tar\.xz$||'
+  )
 
   if [ "$(vercmp "${_pkgver_new:?}" "${_pkgver_old:?}")" -gt 0 ]; then
     printf '%s: New version found: %s -> %s\n' \
       "${_package}" "${_pkgver_old}" "${_pkgver_new}"
 
-    if curl -Issf "${_url:?}" >/dev/null; then
+    if curl -Issf "${_url:?}" > /dev/null; then
       _regex=$(printf '/_pkgver:=/c : ${_pkgver:=%s::%s}' "${_pkgver_dir:?}" "${_pkgver_new:?}")
       sed -E -e "${_regex:?}" -e 's&^(pkgrel)=\S+&\1=1&' \
         -e "/sha512sums=\('[a-f0-9]+'\)/c sha512sums=('${_sha:?}')" \
