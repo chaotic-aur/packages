@@ -2,7 +2,7 @@
 
 _pkgname="pixelorama"
 pkgname="$_pkgname"
-pkgver=1.2.4
+pkgver=1.2.5
 pkgrel=1
 pkgdesc="A 2D sprite editor made with the Godot Engine"
 url="https://github.com/Orama-Interactive/Pixelorama"
@@ -21,7 +21,7 @@ makedepends=(
 _pkgsrc="${pkgname^}-$pkgver"
 _pkgext="tar.gz"
 source=("${_pkgsrc,,}.$_pkgext"::"$url/archive/v$pkgver.$_pkgext")
-sha256sums=('32d9a2e46c8f8e22395a5a86554753aabbe7124814fa706744e7ca8387cb0007')
+sha256sums=('69c19cef771b45a53935e055f0b49dab525d9915abd4ae3ba596dcb82002f6e2')
 
 build() {
   local _template=$(find /usr/share/godot/export_templates -type f -name "linux_release.x86_64" -print -quit)

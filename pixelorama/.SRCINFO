@@ -1,6 +1,6 @@
 pkgbase = pixelorama
 	pkgdesc = A 2D sprite editor made with the Godot Engine
-	pkgver = 1.2.4
+	pkgver = 1.2.5
 	pkgrel = 1
 	url = https://github.com/Orama-Interactive/Pixelorama
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = pixelorama
 	makedepends = godot
 	depends = bash
 	depends = godot-export-templates-linux
-	source = pixelorama-1.2.4.tar.gz::https://github.com/Orama-Interactive/Pixelorama/archive/v1.2.4.tar.gz
-	sha256sums = 32d9a2e46c8f8e22395a5a86554753aabbe7124814fa706744e7ca8387cb0007
+	source = pixelorama-1.2.5.tar.gz::https://github.com/Orama-Interactive/Pixelorama/archive/v1.2.5.tar.gz
+	sha256sums = 69c19cef771b45a53935e055f0b49dab525d9915abd4ae3ba596dcb82002f6e2
 
 pkgname = pixelorama
