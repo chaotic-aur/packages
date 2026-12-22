@@ -1,0 +1,24 @@
+# metadata
+pkgdesc=".NET Decompiler"
+arch=('x86_64')
+
+# fix depends
+depends=(
+  fontconfig
+  hicolor-icon-theme
+)
+makedepends=(${makedepends[@]/dotnet-sdk*/dotnet-sdk})
+
+# fix pkgver
+_pkgsrc="ILSpy"
+pkgver() {
+  cd "$_pkgsrc"
+  git describe --long --tags --abbrev=7 --exclude='*[a-zA-Z][a-zA-Z]*' \
+    | sed -E 's/^[^0-9]*//;s/([^-]*-g)/r\1/;s/-/./g'
+}
+
+# make self-contained binary
+eval "$(declare -f build | sed -e 's/--no-self-contained/--self-contained/')"
+
+# change launcher description
+eval "$(declare -f package | sed '/^Comment=/c Comment=.Net Decompiler')"
