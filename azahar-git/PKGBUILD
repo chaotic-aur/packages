@@ -1,8 +1,10 @@
 # Maintainer: aur.chaotic.cx
 
+: ${_use_clang:=false}
+
 _pkgname="azahar"
 pkgname="$_pkgname-git"
-pkgver=2127.1.r20.g1de79fa
+pkgver=2127.1.1.r63.g254ac18
 pkgrel=1
 pkgdesc="A 3DS emulator"
 url="https://github.com/azahar-emu/azahar"
@@ -11,6 +13,8 @@ arch=('x86_64')
 
 depends=(
   'enet'
+  'glslang'
+  'libatomic.so'              # libatomic
   'libboost_iostreams.so'     # boost-libs
   'libboost_serialization.so' # boost-libs
   'libcrypto.so'              # openssl
@@ -22,23 +26,33 @@ depends=(
   'qt6-multimedia'
   'sdl2'
   'soundtouch'
+  'xxhash'
 )
 makedepends=(
   'boost'
   'catch2'
-  'clang'
   'cmake'
   'doxygen'
   'git'
-  'lld'
-  'llvm'
   'ninja'
   'nlohmann-json'
   'rapidjson'
+  'spirv-headers'
+  'spirv-tools'
 )
+
+if [[ "${_use_clang::1}" == "t" ]]; then
+  eval "makedepends+=(
+    clang
+    lld
+    llvm
+  )"
+fi
 
 provides=("$_pkgname")
 conflicts=("$_pkgname")
+
+options=('!lto')
 
 _pkgsrc="$_pkgname"
 source=("git+$url.git")
@@ -50,15 +64,22 @@ prepare() {
   git rm -r externals/catch2
   git rm -r externals/enet
   git rm -r externals/fmt
+  git rm -r externals/glslang
   git rm -r externals/inih/inih
   git rm -r externals/libusb/libusb
   git rm -r externals/openal-soft
   git rm -r externals/sdl2/SDL
   git rm -r externals/soundtouch
+  git rm -r externals/spirv-headers
+  git rm -r externals/spirv-tools
+  git rm -r externals/xxHash
   git submodule update --init --recursive --depth=1
 
   # don't check for unwanted submodules
   sed -e '/check_submodules_present()/d' -i CMakeLists.txt
+
+  # missing header for CHAR_BIT definition
+  sed -e '1i #include <climits>' -i externals/teakra/src/jit_x64.h
 
   # fix version
   local _pkgver _pkgrev
@@ -86,11 +107,9 @@ pkgver() {
 }
 
 build() {
-  export CC CXX CXXFLAGS LDFLAGS
-  CC=clang
-  CXX=clang++
-  CXXFLAGS+=" -Wno-error=deprecated-declarations -include limits.h"
-  LDFLAGS+=" -fuse-ld=lld"
+  if [[ "${_use_clang::1}" == "t" ]]; then
+    export CC=clang CXX=clang++ LDFLAGS+=" -fuse-ld=lld"
+  fi
 
   local _cmake_options=(
     -B build
@@ -114,18 +133,23 @@ build() {
     -DUSE_SYSTEM_DYNARMIC=OFF
     -DUSE_SYSTEM_ENET=ON
     -DUSE_SYSTEM_FMT=ON
-    -DUSE_SYSTEM_GLSLANG=OFF
+    -DUSE_SYSTEM_GLSLANG=ON
     -DUSE_SYSTEM_INIH=ON
     -DUSE_SYSTEM_JSON=ON
     -DUSE_SYSTEM_LIBUSB=ON
     -DUSE_SYSTEM_LODEPNG=OFF
+    -DUSE_SYSTEM_OAKNUT=OFF
     -DUSE_SYSTEM_OPENAL=ON
     -DUSE_SYSTEM_OPENSSL=ON
     -DUSE_SYSTEM_SDL2=ON
     -DUSE_SYSTEM_SOUNDTOUCH=ON
+    -DUSE_SYSTEM_SPIRV_HEADERS=ON
+    -DUSE_SYSTEM_SPIRV_TOOLS=ON
+    -DUSE_SYSTEM_TEAKRA=OFF
     -DUSE_SYSTEM_VMA=OFF
     -DUSE_SYSTEM_VULKAN_HEADERS=OFF
     -DUSE_SYSTEM_XBYAK=OFF
+    -DUSE_SYSTEM_XXHASH=ON
     -DUSE_SYSTEM_ZSTD=OFF
   )
 
