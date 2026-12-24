@@ -1,0 +1,2 @@
+# ECP5 chipdb generation needs pytrellis's include_const_pips argument, absent in 1.4.
+makedepends=("${makedepends[@]/%prjtrellis/prjtrellis-git}")
