@@ -2,13 +2,12 @@ export CMAKE_GENERATOR=Ninja
 makedepends+=('ninja')
 
 depends+=(
-  'libFLAC++.so'
-  'libFLAC.so'
-  'libboost_chrono.so'
-  'libboost_filesystem.so'
-  'libboost_process.so'
-  'libboost_program_options.so'
-  'libfmt.so'
+  libFLAC++.so
+  libFLAC.so
+  libboost_chrono.so
+  libbrotlidec.so
+  libbrotlienc.so
+  libfmt.so
 )
 
 check() {
