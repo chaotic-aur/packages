@@ -1,0 +1,48 @@
+# The AUR package is behind upstream. Since 1.0.0 kwin-mcp is a Rust program without Python
+if [[ "$(vercmp 1.0.1 "$pkgver")" -gt 0 ]]; then
+  pkgver=1.0.1
+  pkgrel=1
+  arch=(x86_64 aarch64)
+  source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+  sha256sums=('d8dae2abb6e7cebe8ccb9c19e81e5e6e4db1d9bac32462c32ba7a19df8eb5417')
+  depends=(
+    at-spi2-core
+    dbus
+    gcc-libs
+    glibc
+    kwin
+    libxkbcommon
+  )
+  makedepends=(cargo)
+  optdepends=(
+    'pipewire-alsa: sound of ALSA applications in virtual sessions'
+    'pipewire-pulse: sound in virtual sessions'
+    'qt6-wayland: Qt applications in virtual sessions'
+    'spectacle: fallback for screenshots'
+    'wireplumber: sound in virtual sessions'
+  )
+
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+
+  prepare() {
+    cd "$pkgname-$pkgver/crates/agent-kwin"
+    cargo fetch --locked --target "$(rustc --print host-tuple)"
+  }
+
+  build() {
+    cd "$pkgname-$pkgver/crates/agent-kwin"
+    cargo build --frozen --release --features kwin-mcp-package
+  }
+
+  check() {
+    cd "$pkgname-$pkgver/crates/agent-kwin"
+    cargo test --frozen --release --features kwin-mcp-package
+  }
+
+  package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 -t "$pkgdir/usr/bin" crates/agent-kwin/target/release/{agent-kwin,kwin-mcp,kwin-mcp-cli}
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE THIRD-PARTY-LICENSES.txt
+  }
+fi
