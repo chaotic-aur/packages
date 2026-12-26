@@ -50,7 +50,7 @@
         inputs.pre-commit-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
           package = pkgs.prek;
           hooks = {
-            commitizen.enable = true;
+            convco.enable = true;
             nixfmt.enable = true;
             pkgbuilds-formatting = {
               enable = true;
