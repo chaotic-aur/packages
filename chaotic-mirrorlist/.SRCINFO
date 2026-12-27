@@ -1,12 +1,12 @@
 pkgbase = chaotic-mirrorlist
 	pkgdesc = Chaotic-AUR mirrorlist to use with Pacman
 	pkgver = 20261227
-	pkgrel = 1
+	pkgrel = 2
 	url = https://aur.chaotic.cx
 	arch = any
 	license = GPL
 	backup = etc/pacman.d/chaotic-mirrorlist
 	source = mirrorlist
-	sha256sums = eee8a47a01b11ea7a25c7382bb2862c6991f0017bfa942fcee2411af56d52aad
+	sha256sums = ea649cbc6f300eab4177f28a9107ed88ab4acc27c737cb79b3faa804a54abf94
 
 pkgname = chaotic-mirrorlist

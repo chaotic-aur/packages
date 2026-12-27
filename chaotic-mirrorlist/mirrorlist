@@ -89,8 +89,6 @@ Server = https://us-mirror.chaotic.cx/$repo/$arch
 #Server = https://de-4-mirror.chaotic.cx/$repo/$arch
 
 # India (IN)
-# * By: Albony <https://albony.xyz/>
-#Server = https://in-2-mirror.chaotic.cx/$repo/$arch
 # * By: Albony (Chennai)
 #Server = https://in-4-mirror.chaotic.cx/$repo/$arch
 
