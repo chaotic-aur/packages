@@ -1,6 +1,6 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 pkgname=waydroid-helper
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=(
 optdepends=('bindfs: shared folders support')
 
 # Keep these revisions in sync with the Meson wraps in the release archive.
-_casilda=abb43362fc6ffcb24ffd5c0def2bc4a853ab9c33
+_casilda=a1b4de68907073c92b66ce1f810f94ade698f546
 _libmanette=f04d4ebaac8043dc54570769f441ef421ba7042a
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
@@ -30,16 +30,28 @@ source=(
   "libmanette-$_libmanette.tar.gz::$_upstream/libmanette/archive/$_libmanette.tar.gz"
 )
 sha256sums=(
-  '8ab2dfee3138bff86e9b8e8b37e4cc5cabd0643be57cb775e6c6e71372752987'
-  'c819cf8c308eb9e9f9574b6a1b30c802f67a09980e9aab1e29ee3f0e0563378f'
+  'caea9d5cf7e1fb7aaebb7381eae5bbbe1b1ca43a8fd5864fe26649395bee9083'
+  'af3b9482f6d9864374bb05a73720ec238315046f41df808fa67f8f9b02faa892'
   '909afc1a9d6a7ebfda13fd9ded30ddaebdd494433859ac1e6504b42433294384'
 )
 
+# Release archives are pinned by makepkg. Meson chooses their destination
+# from the wrap, which may include the revision in newer releases.
+_subproject_dir() {
+  local directory
+  directory=$(sed -n 's/^directory[[:space:]]*=[[:space:]]*//p' "subprojects/$1.wrap")
+  [[ $directory == "$1" || $directory == "$1-$2" ]] || return 1
+  printf 'subprojects/%s\n' "$directory"
+}
+
 prepare() {
-  # Populate the wrap directories before arch-meson configures the build offline.
-  cd "$srcdir/$pkgname-$pkgver/subprojects"
-  cp -aT "$srcdir/casilda-$_casilda" casilda
-  cp -aT "$srcdir/libmanette-$_libmanette" libmanette
+  cd "$srcdir/$pkgname-$pkgver"
+  local project revision destination
+  for project in casilda libmanette; do
+    revision="_$project"
+    destination=$(_subproject_dir "$project" "${!revision}") || return 1
+    cp -aT "$srcdir/$project-${!revision}" "$destination"
+  done
 }
 
 build() {
@@ -55,9 +67,11 @@ package() {
   # The launcher loads Casilda from its private directory. Relocate the fork's
   # library and typelib together so the system Casilda can coexist with it.
   sh packaging/obs/install-private-casilda.sh "$pkgdir" /usr/lib
-  local project
+  local project revision destination
   for project in casilda libmanette; do
-    install -Dm644 "subprojects/$project/COPYING" "$pkgdir/usr/share/licenses/$pkgname/$project-COPYING"
+    revision="_$project"
+    destination=$(_subproject_dir "$project" "${!revision}") || return 1
+    install -Dm644 "$destination/COPYING" "$pkgdir/usr/share/licenses/$pkgname/$project-COPYING"
   done
   install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
   install -Dm644 data/gamepads/NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/gamepads-NOTICE.txt"
