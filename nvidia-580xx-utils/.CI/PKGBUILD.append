@@ -1,0 +1,12 @@
+source+=('nvidia-580xx-linux-7.4.patch::https://raw.githubusercontent.com/CachyOS/kernel-patches/8042502219c5f3fd2a39165ce7db1d91397c1004/7.4/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch')
+sha256sums+=('44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532')
+
+eval "_orig_$(declare -f prepare)"
+prepare() {
+  _orig_prepare
+
+  # Retires itself once AUR or NVIDIA ship the 7.4 fix
+  if ! grep -q 'drm/clients/drm_fbdev_helper.h' "${srcdir}/${_pkg}/kernel/header-presence-tests.mk"; then
+    patch -Np1 -i "${srcdir}/nvidia-580xx-linux-7.4.patch" -d "${srcdir}/${_pkg}/kernel"
+  fi
+}
