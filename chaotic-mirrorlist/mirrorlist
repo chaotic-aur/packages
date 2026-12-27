@@ -28,14 +28,8 @@ Server = https://cdn-mirror.chaotic.cx/$repo/$arch
 
 ## --- Country mirrors ---
 
-# Australia (AU)
-#Server = https://au-mirror.chaotic.cx/$repo/$arch
-
 # Brazil (BR)
 Server = https://br-mirror.chaotic.cx/$repo/$arch
-
-# Canada (CA)
-#Server = https://ca-mirror.chaotic.cx/$repo/$arch
 
 # Chile (CL)
 #Server = https://cl-mirror.chaotic.cx/$repo/$arch
@@ -43,59 +37,23 @@ Server = https://br-mirror.chaotic.cx/$repo/$arch
 # Colombia (CO)
 #Server = https://co-mirror.chaotic.cx/$repo/$arch
 
-# France (FR)
-#Server = https://fr-mirror.chaotic.cx/$repo/$arch
-
 # Germany (DE)
 Server = https://de-mirror.chaotic.cx/$repo/$arch
-
-# Greece (GR)
-#Server = https://gr-mirror.chaotic.cx/$repo/$arch
 
 # India (IN)
 Server = https://in-mirror.chaotic.cx/$repo/$arch
 
-# Israel (IL)
-#Server = https://il-mirror.chaotic.cx/$repo/$arch
-
-# Italy (IT)
-#Server = https://it-mirror.chaotic.cx/$repo/$arch
-
-# Japan (JP)
-#Server = https://jp-mirror.chaotic.cx/$repo/$arch
-
-# Mexico (MX)
-#Server = https://mx-mirror.chaotic.cx/$repo/$arch
-
-# Netherlands (NL)
-#Server = https://nl-mirror.chaotic.cx/$repo/$arch
-
 # Russia (RU)
 #Server = https://ru-mirror.chaotic.cx/$repo/$arch
-
-# Saudi Arabia (SA)
-#Server = https://sa-mirror.chaotic.cx/$repo/$arch
 
 # Singapore (SG)
 #Server = https://sg-mirror.chaotic.cx/$repo/$arch
 
-# South Africa (ZA)
-#Server = https://za-mirror.chaotic.cx/$repo/$arch
-
 # South Korea (KR)
 #Server = https://kr-mirror.chaotic.cx/$repo/$arch
 
-# Spain (ES)
-#Server = https://es-mirror.chaotic.cx/$repo/$arch
-
 # Sweden (SE)
 #Server = https://se-mirror.chaotic.cx/$repo/$arch
-
-# Switzerland (CH)
-#Server = https://ch-mirror.chaotic.cx/$repo/$arch
-
-# United Arab Emirates (AE)
-#Server = https://ae-mirror.chaotic.cx/$repo/$arch
 
 # United Kingdom (GB)
 #Server = https://gb-mirror.chaotic.cx/$repo/$arch
@@ -103,35 +61,14 @@ Server = https://in-mirror.chaotic.cx/$repo/$arch
 # United States of America (US)
 Server = https://us-mirror.chaotic.cx/$repo/$arch
 
-# Vietnam (VN)
-#Server = https://vn-mirror.chaotic.cx/$repo/$arch
-
 
 ## --- Regular mirrors ---
-
-# Australia (AU)
-# * By: a0xz
-#Server = https://au-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://au-2-mirror.chaotic.cx/$repo/$arch
 
 # Brazil (BR)
 # * By: Universidade Federal de São Carlos (São Carlos)
 #Server = https://br-1-mirror.chaotic.cx/$repo/$arch
 # * By: a0xz
-#Server = https://br-2-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://br-3-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
 #Server = https://br-4-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://br-5-mirror.chaotic.cx/$repo/$arch
-
-# Canada (CA)
-# * By: a0xz
-#Server = https://ca-3-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://ca-4-mirror.chaotic.cx/$repo/$arch
 
 # Chile (CL)
 # * By: Jonathan Gutiérrez
@@ -145,124 +82,38 @@ Server = https://us-mirror.chaotic.cx/$repo/$arch
 # * By: Eduard Tolosa
 #Server = https://co-1-mirror.chaotic.cx/$repo/$arch
 
-# France (FR)
-# * By: a0xz
-#Server = https://fr-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://fr-2-mirror.chaotic.cx/$repo/$arch
-
 # Germany (DE)
 # * By: Nico
 #Server = https://de-2-mirror.chaotic.cx/$repo/$arch
 # * By: redgloboli
 #Server = https://de-4-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://de-1-mirror.chaotic.cx/$repo/$arch
-
-# Greece (GR)
-# * By: vmmaniac <github.com/vmmaniac>
-#Server = https://gr-1-mirror.chaotic.cx/$repo/$arch
 
 # India (IN)
 # * By: Albony <https://albony.xyz/>
 #Server = https://in-2-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://in-3-mirror.chaotic.cx/$repo/$arch
 # * By: Albony (Chennai)
 #Server = https://in-4-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://in-5-mirror.chaotic.cx/$repo/$arch
-
-# Israel (IL)
-# * By: a0xz
-#Server = https://il-1-mirror.chaotic.cx/$repo/$arch
-
-# Italy (IT)
-# * By: a0xz
-#Server = https://it-1-mirror.chaotic.cx/$repo/$arch
-
-# Japan (JP)
-# * By: a0xz
-#Server = https://jp-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://jp-2-mirror.chaotic.cx/$repo/$arch
-
-# Mexico (MX)
-# * By: a0xz
-#Server = https://mx-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://mx-2-mirror.chaotic.cx/$repo/$arch
-
-# Netherlands (NL)
-# * By: a0xz
-#Server = https://nl-1-mirror.chaotic.cx/$repo/$arch
 
 # Russia (RU)
 # * By: Котпро203
 #Server = https://ru-1-mirror.chaotic.cx/$repo/$arch
 
-# Saudi Arabia (SA)
-# * By: a0xz
-#Server = https://sa-1-mirror.chaotic.cx/$repo/$arch
-
 # Singapore (SG)
 # * By: freedif.org (City state)
 #Server = https://sg-1-mirror.chaotic.cx/$repo/$arch
 
-# South Africa (ZA)
-# * By: a0xz
-#Server = https://za-1-mirror.chaotic.cx/$repo/$arch
-
 # South Korea (KR)
 # * By: <t.me/silent_heigou> (Seoul)
 #Server = https://kr-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://kr-2-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://kr-3-mirror.chaotic.cx/$repo/$arch
-
-# Spain (ES)
-# * By: JKANetwork
-#Server = https://es-1-mirror.chaotic.cx/$repo/$arch
-# * By: Ícar <t.me/IcarNS>
-#Server = https://es-2-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://es-3-mirror.chaotic.cx/$repo/$arch
 
 # Sweden (SE)
 # * By: Academic Computer Club in Umeå (accum.se)
 #Server = https://se-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://se-2-mirror.chaotic.cx/$repo/$arch
-
-# Switzerland (CH)
-# * By: a0xz
-#Server = https://ch-1-mirror.chaotic.cx/$repo/$arch
-
-# United Arab Emirates (AE)
-# * By: a0xz
-#Server = https://ae-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://ae-2-mirror.chaotic.cx/$repo/$arch
 
 # United Kingdom (GB)
 # * By: Wilbur <github.com/ThisCatLikesCrypto>
 #Server = https://gb-1-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://gb-2-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://gb-3-mirror.chaotic.cx/$repo/$arch
 
 # United States of America (US)
 # * By: Technetium1 <github.com/Technetium1>
 #Server = https://us-mi-mirror.chaotic.cx/$repo/$arch
-# * By: ash <t.me/the_ashh>
-#Server = https://us-ut-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://us-az-mirror.chaotic.cx/$repo/$arch
-# * By: a0xz
-#Server = https://us-ca-mirror.chaotic.cx/$repo/$arch
-
-# Vietnam (VN)
-# * By: <t.me/meowice>
-#Server = https://vn-1-mirror.chaotic.cx/$repo/$arch

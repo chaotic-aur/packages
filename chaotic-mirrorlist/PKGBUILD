@@ -15,7 +15,7 @@ updatelist() {
 }
 
 pkgname=chaotic-mirrorlist
-pkgver=20260428
+pkgver=20261227
 pkgrel=1
 pkgdesc="Chaotic-AUR mirrorlist to use with Pacman"
 url="https://aur.chaotic.cx"
@@ -24,7 +24,7 @@ arch=('any')
 
 backup=(etc/pacman.d/chaotic-mirrorlist)
 source=(mirrorlist)
-sha256sums=('7db4d5754da6c3f2f6c42834d6d5988a63c7e33478546467f992204591842503')
+sha256sums=('eee8a47a01b11ea7a25c7382bb2862c6991f0017bfa942fcee2411af56d52aad')
 
 package() {
   mkdir -p "$pkgdir/etc/pacman.d"
