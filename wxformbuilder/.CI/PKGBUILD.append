@@ -1,0 +1,8 @@
+# wxWidgets 3.3+: https://github.com/wxFormBuilder/wxFormBuilder/commit/33326c63c6fbbc1363c55275c1906d3f3ba076e2
+source+=("wxformbuilder-wx3.3.patch::https://github.com/wxFormBuilder/wxFormBuilder/commit/33326c63c6fbbc1363c55275c1906d3f3ba076e2.patch")
+sha512sums+=('e6856a5bafee430f98cf2888008eca3a6de7deb2c84e9ac0b6b7fa421a58239e0d6f32d7dc144d07ca8359181c7973c7d060b21f9b3070a2efbadf971233f4ed')
+
+prepare() {
+  cd "${_prjname}-${pkgver}"
+  patch -Np1 -i "${srcdir}/wxformbuilder-wx3.3.patch"
+}
