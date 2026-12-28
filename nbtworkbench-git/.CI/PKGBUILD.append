@@ -12,4 +12,9 @@ prepare() {
     fi
   )
   _orig_prepare
+
+  # hashbrown 0.17.2 needs a newer nightly than upstream pins
+  cd "$srcdir/$_pkgsrc"
+  cargo update hashbrown@0.17 --precise 0.17.1
+  cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
