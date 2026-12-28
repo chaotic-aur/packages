@@ -18,3 +18,7 @@ package() {
   _orig_package
   chmod -R u+rwX,go+rX,go-w "$pkgdir/"
 }
+
+# upstream moved the libliftoff submodule to a fork, the new name avoids the cached clone of the old URL
+source=("${source[@]/#*\/emersion\/libliftoff.git/libliftoff-gamescope::git+https://gitlab.freedesktop.org/matte-schwartz/libliftoff.git}")
+eval "$(declare -f prepare | sed 's&\.\./libliftoff&../libliftoff-gamescope&')"
