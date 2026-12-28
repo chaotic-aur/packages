@@ -1,1 +1,14 @@
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
+
+# new submodule, missing in the AUR
+source+=('git+https://github.com/minecraft-linux/x-signin-ui-qt.git')
+md5sums+=('SKIP')
+
+eval "_orig_$(declare -f prepare)"
+prepare() {
+  _orig_prepare
+
+  cd "$srcdir/mcpelauncher-ui-manifest"
+  git config submodule.x-signin-ui-qt.url "$srcdir/x-signin-ui-qt"
+  git -c protocol.file.allow=always submodule update x-signin-ui-qt
+}
