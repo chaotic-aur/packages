@@ -1,0 +1,19 @@
+# libadwaita f945da11 moved the icon path into the block removed by the patch
+prepare() {
+  cd "$_pkgsrc"
+  local _f=src/adw-style-manager.c
+  sed -i '/^ *gtk_icon_theme_add_resource_path (/,/^$/d' "$_f"
+  patch -Np1 -F100 -i ../0001-respect_system_theme.patch
+  sed -i '/self->gtk_settings = gtk_settings_get_for_display (self->display);/a\
+\
+    if (!adw_is_granite_present ())\
+      gtk_icon_theme_add_resource_path (gtk_icon_theme_get_for_display (self->display),\
+                                        "/org/gnome/Adwaita/icons");' "$_f"
+  grep -q '/org/gnome/Adwaita/icons' "$_f"
+
+  ln -sf "$srcdir/ministream" "subprojects/ministream"
+
+  if [[ "${_build_force::1}" == "t" ]]; then
+    sed -E -e 's&, version: \S+_min_version&&' -i meson.build
+  fi
+}
