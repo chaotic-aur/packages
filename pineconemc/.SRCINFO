@@ -1,5 +1,5 @@
-pkgbase = elyprismlauncher
-	pkgdesc = Prism Launcher fork with integrated support for Ely.by accounts
+pkgbase = pineconemc
+	pkgdesc = Prism Launcher fork with integrated support for Ely.by accounts (formerly ElyPrismLauncher)
 	pkgver = 12.0.0
 	pkgrel = 1
 	url = https://github.com/ElyPrismLauncher/Launcher
@@ -38,7 +38,10 @@ pkgbase = elyprismlauncher
 	optdepends = flite: minecraft voice narration
 	provides = elyprismlauncher
 	conflicts = elyprismlauncher
+	conflicts = elyprismlauncher-bin
+	conflicts = pineconemc-bin
+	replaces = elyprismlauncher
 	source = https://github.com/ElyPrismLauncher/Launcher/releases/download/12.0.0/PineconeMC-12.0.0.tar.gz
 	sha256sums = SKIP
 
-pkgname = elyprismlauncher
+pkgname = pineconemc

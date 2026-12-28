@@ -1,0 +1,8 @@
+# TODO: temporary, unset later
+provides=('elyprismlauncher')
+conflicts=('elyprismlauncher')
+replaces=('elyprismlauncher')
+
+# use openjdk
+makedepends=(${makedepends[@]/jdk*/jdk17-openjdk} unzip zip)
+eval "$(declare -f build | sed -e '/PATH/c export PATH="/usr/lib/jvm/java-17-openjdk/bin:$PATH"')"
