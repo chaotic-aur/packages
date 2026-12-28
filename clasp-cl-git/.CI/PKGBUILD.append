@@ -15,6 +15,12 @@ prepare() {
 }
 
 build() {
+  # generate-sif does not map the -ffile-prefix-map paths back to the source tree
+  sed -i \
+    -e 's|^(defparameter \*clasp-sys\* #P"")|(defparameter *clasp-sys* #P"/usr/share/clasp/")|' \
+    -e 's|^(defparameter \*clasp-code\* #P"")|(defparameter *clasp-code* #P"../")|' \
+    "${srcdir}/clasp/src/scraper/foundation.lisp"
+
   (_orig_prepare)
   (_orig_build)
 }
