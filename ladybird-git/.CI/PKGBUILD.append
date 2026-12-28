@@ -33,3 +33,6 @@ _disable_cpptrace() {
 
 # tests fail with -Werror,-Wunused-but-set-global in TestWrapperWorld.cpp
 eval "$(declare -f build | sed -E -e 's&(-DCMAKE_BUILD_TYPE)&-DBUILD_TESTING=OFF \1&')"
+
+# upstream removed GIFLoader.cpp, wuffs-static-git also provides wuffs/wuffs-v0.3.c
+eval "$(declare -f prepare | sed -e '/GIFLoader\.cpp/d')"
