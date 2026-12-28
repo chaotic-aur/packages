@@ -1,5 +1,3 @@
-makedepends=(${makedepends[@]//dotnet-sdk-*/dotnet-sdk})
-
 _pkgsrc="${pkgname%-git}"
 
 eval "_orig_$(declare -f prepare | sed -E -e 's&\b(patch)\b&\1 -F100&')"
