@@ -4,3 +4,6 @@ unset MAKEFLAGS
 # fix license paths
 eval "$(declare -f package_linux-firmware-git | sed -E -e '/licenses.* LICEN\*/s&LICEN&LICENSES/&')"
 eval "$(declare -f package_amd-ucode-git | sed -E -e '/licenses/s&/(LICENSE\.)&/LICENSES/\1&')"
+
+# renamed upstream in b1b9128b5c
+eval "$(declare -f package_linux-firmware-git | sed -e 's&LICENCE\.cavium_liquidio&LICENCE.cavium-liquidio&')"
