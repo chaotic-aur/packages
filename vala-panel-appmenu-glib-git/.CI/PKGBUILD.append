@@ -1,0 +1,5 @@
+# both own the same locale files
+conflicts+=('vala-panel-appmenu-common-git' 'vala-panel-appmenu-locale')
+
+# xcb/xcb_event.h, missing in the AUR
+makedepends+=('xcb-util')
