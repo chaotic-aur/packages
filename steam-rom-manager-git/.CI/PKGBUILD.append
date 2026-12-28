@@ -1,0 +1,2 @@
+# upstream dropped the postinstall script together with better-sqlite3
+eval "$(declare -f prepare | sed '/yarn run postinstall/d')"
