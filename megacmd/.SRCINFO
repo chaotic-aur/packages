@@ -1,0 +1,26 @@
+pkgbase = megacmd
+	pkgdesc = MEGA Command Line Interactive and Scriptable Application
+	pkgver = 2.8.1
+	pkgrel = 1
+	url = https://github.com/meganz/MEGAcmd
+	arch = x86_64
+	license = LicenseRef-megacmd
+	makedepends = cmake
+	makedepends = git
+	depends = crypto++
+	depends = curl
+	depends = icu
+	depends = libsodium
+	depends = libuv
+	depends = openssl
+	depends = pcre
+	depends = readline
+	depends = sqlite
+	depends = zlib
+	depends = fuse2
+	source = megacmd-2.8.1-1.tar.gz::https://github.com/meganz/MEGAcmd/archive/2.8.1_Linux.tar.gz
+	source = mega-sdk-2b7be711a558bcd02823fc75e8560b08d64dc1e7.tar.gz::https://github.com/meganz/sdk/archive/2b7be711a558bcd02823fc75e8560b08d64dc1e7.tar.gz
+	sha512sums = a17587f5dfa57d4ae78d7fdf946a5c7a941299a5ca01055139953c95b8ffb516619315445de6697344d07450fb042123fb5fe32e93f56e76d3639a0bd1af374c
+	sha512sums = b269801986ccebcb612c10fc81c17e988b77d0259230b9825930e5fa916cbe13c49462437602c6aaac21677b49b9e93f13df548dc71dad904f29de7296b69ad2
+
+pkgname = megacmd
