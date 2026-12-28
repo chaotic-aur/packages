@@ -1,0 +1,8 @@
+# the patched package is removed with the electron-forge dev dependencies, npm rejects unused patches
+eval "$(declare -f build | sed -E 's|^( *)npm pkg delete .*|&\n\1npm pkg delete patchedDependencies;|')"
+
+# electron45-bin in this repo provides electron45, Arch only has 44
+_getelectron_raw() (
+  cd "${srcdir:?}/${pkgname%-git}"
+  npm pkg get devDependencies.electron | sed -E 's/[^0-9]*([0-9]+).*/\1/'
+)
