@@ -14,3 +14,6 @@ pkgver() {
   _hash=$(git rev-parse --short=7 HEAD)
   printf '%s.r%s.g%s' "${_version:?}" "${_revision:?}" "${_hash:?}"
 }
+
+# linked by the main binary, missing in the AUR
+depends+=('glycin-gtk4')
