@@ -2,7 +2,7 @@
 
 ## options
 : ${_scripts:=scripts/deps}
-: ${_clang_ver=19}
+: ${_clang_ver=20}
 
 : ${_url:=https://github.com/stenzek/duckstation}
 : ${_commit:=aa955b8ae28314ae061613f0ddf13183a98aca03} # 0.1.r7465
@@ -262,6 +262,13 @@ _prepare_spirv_cross() (
 _prepare_duckstation() {
   local _pkgver=$(pkgver)
   _commit=$(git -C "$_pkgsrc" rev-parse HEAD)
+
+  # fix for Qt 6.10
+  sed -E -e 's&\b((Qt6::)?Gui)\b&\1 \1Private&' -i "$_pkgsrc/src/duckstation-qt/CMakeLists.txt"
+
+  # fix for GCC 16 libstdc++
+  sed -E -e '0,/^#include/s&^(#include .*)$&#include <cstdint>\n\1&' \
+    -i "$_pkgsrc/src/common/thirdparty/SmallVector.h"
 
   # disable autoupdate
   sed -E -e 's@#define AUTO_UPDATER_SUPPORTED@@' \
@@ -556,6 +563,9 @@ build() {
 
   local _ldflags=(${LDFLAGS})
   LDFLAGS+="${_ldflags[@]//*use-ld*/} -fuse-ld=lld"
+
+  # bundled fmt 10.1.1 fails its consteval checks with clang 20
+  export CXXFLAGS+=" -DFMT_CONSTEVAL="
 
   export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
