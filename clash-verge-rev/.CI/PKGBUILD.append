@@ -12,3 +12,9 @@ prepare() {
 
   _orig_prepare
 }
+
+# rolling release, the checksums are outdated within a day
+for _i in "${!source[@]}"; do
+  [[ ${source[_i]} == *MetaCubeX/meta-rules-dat* ]] && sha512sums[_i]=SKIP
+done
+unset _i
