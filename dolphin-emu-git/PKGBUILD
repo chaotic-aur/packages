@@ -81,21 +81,12 @@ sha256sums=('SKIP')
 
 prepare() {
   cd "$_pkgsrc"
-  git rm -r 'Externals/FFmpeg-bin'
-  git rm -r 'Externals/Qt'
-  git rm -r 'Externals/SDL/SDL'
-  git rm -r 'Externals/Vulkan-Headers'
-  git rm -r 'Externals/curl/curl'
-  git rm -r 'Externals/fmt/fmt'
-  git rm -r 'Externals/glslang/glslang'
-  git rm -r 'Externals/gtest'
-  git rm -r 'Externals/hidapi/hidapi-src'
-  git rm -r 'Externals/libadrenotools'
-  git rm -r 'Externals/libspng/libspng'
-  git rm -r 'Externals/libusb/libusb'
-  git rm -r 'Externals/lz4/lz4'
-  git rm -r 'Externals/miniupnpc/miniupnp'
-  git rm -r 'Externals/spirv_cross/SPIRV-Cross'
+  local _path
+  for _path in FFmpeg-bin Vulkan-Headers curl/curl fmt/fmt gtest \
+    hidapi/hidapi-src libadrenotools libspng/libspng \
+    miniupnpc/miniupnp spirv_cross/SPIRV-Cross; do
+    git rm -r --ignore-unmatch "Externals/$_path"
+  done
   git submodule update --init --depth=1
 }
 
