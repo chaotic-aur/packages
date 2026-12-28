@@ -1,0 +1,26 @@
+depends+=(skopeo)
+
+# libselinux is not packaged, pre-6.15 is a default feature that has to be listed again
+_bootc_features=(--no-default-features --features install-to-disk,pre-6.15)
+
+build() {
+  export CARGO_TARGET_DIR=target
+  cd $pkgname-$pkgver
+  cargo build --frozen --release "${_bootc_features[@]}"
+  cargo run --frozen --package xtask -- manpages -- "${_bootc_features[@]}"
+}
+
+check() {
+  cd $pkgname-$pkgver
+  # these compare the Debug text of ExitStatus, which newer Rust formats differently
+  cargo test --frozen "${_bootc_features[@]}" -- \
+    --skip command::tests::exit_status_check_status \
+    --skip command::tests::command_run_capture_stderr \
+    --skip command::tests::command_run_inherited
+}
+
+package() {
+  make -C $pkgname-$pkgver DESTDIR="$pkgdir" CARGO_OPTIONS="${_bootc_features[*]}" install
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" $pkgname-$pkgver/README.md
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" $pkgname-$pkgver/LICENSE-{APACHE,MIT}
+}
