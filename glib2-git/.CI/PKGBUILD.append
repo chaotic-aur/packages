@@ -3,3 +3,6 @@ unset -f check
 
 # skip docs
 pkgname=(${pkgname[@]//*-docs*/})
+
+# glib MR 5586 dropped the gio ordering for g-ir-scanner, link libgio first
+eval "$(declare -f build | sed 's|meson compile -C build|& gio-2.0:shared_library\n  &|')"
