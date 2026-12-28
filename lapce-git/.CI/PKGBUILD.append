@@ -1,0 +1,2 @@
+# lapce-proxy is no longer a binary of the root package
+eval "$(declare -f build | sed 's|--all-features|& -p lapce -p lapce-proxy|')"
