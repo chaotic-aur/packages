@@ -1,6 +1,6 @@
 license=('GPL-2.0-or-later')
 
-makedepends+=('multilib-devel')
+makedepends+=('multilib-devel' 'simde')
 
 source=("$_pkgbase::git+$url.git")
 
