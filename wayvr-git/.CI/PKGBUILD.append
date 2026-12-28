@@ -1,0 +1,13 @@
+# https://github.com/wayvr-org/wayvr/issues/778
+eval _orig_"$(declare -f prepare)"
+prepare() {
+  (_orig_prepare)
+  local _f _found=0
+  for _f in "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/whisper-rs-sys-*/whisper.cpp/ggml/src/ggml-vulkan/vulkan-shaders/rte.glsl; do
+    [[ -f "$_f" ]] || continue
+    _found=1
+    grep -q GGML_RTE_GLSL "$_f" && continue
+    sed -i -e '1i #ifndef GGML_RTE_GLSL\n#define GGML_RTE_GLSL' -e '$a #endif' "$_f"
+  done
+  ((_found)) || { echo "rte.glsl not found, drop this workaround?" >&2; return 1; }
+}
