@@ -9,7 +9,7 @@ _pkgsrc="$_name"
 
 eval "package() {
   cd \"\$_pkgsrc\"
-  depends+=('gcc-libs')
+  depends+=('libgcc')
   $(declare -f package  | tail -n +4)"
 
 pkgver() {

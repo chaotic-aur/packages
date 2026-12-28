@@ -1,7 +1,7 @@
 pkgbase = stockfish
 	pkgdesc = A strong UCI chess engine
 	pkgver = 19
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/official-stockfish/Stockfish
 	arch = x86_64
 	license = GPL-3.0-only
@@ -9,7 +9,7 @@ pkgbase = stockfish
 	makedepends = clang
 	makedepends = lld
 	makedepends = llvm
-	depends = gcc-libs
+	depends = libstdc++
 	optdepends = polyglot-winboard: xboard support
 	source = stockfish-19.zip::https://github.com/official-stockfish/Stockfish/archive/sf_19.zip
 	sha256sums = SKIP

@@ -14,7 +14,7 @@ license=('GPL-3.0-only')
 arch=('x86_64')
 
 depends=(
-  'gcc-libs'
+  'libstdc++'
 )
 makedepends=(
   'git'

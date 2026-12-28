@@ -7,14 +7,14 @@
 _pkgname=stockfish
 pkgname="$_pkgname"
 pkgver=19
-pkgrel=1
+pkgrel=2
 pkgdesc="A strong UCI chess engine"
 url="https://github.com/official-stockfish/Stockfish"
 license=('GPL-3.0-only')
 arch=('x86_64')
 
 depends=(
-  'gcc-libs'
+  'libstdc++'
 )
 makedepends=(
   'git'

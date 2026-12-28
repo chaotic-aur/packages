@@ -1,4 +1,4 @@
 unset provides
 unset conflicts
 
-depends+=('gcc-libs')
+depends+=('libgcc')
