@@ -32,3 +32,6 @@ build() {
   _zig_setup
   _orig_build
 }
+
+# "v*" also matches the libghostty tags (vt-1.1.0)
+eval "$(declare -f pkgver | sed 's&v\*&v[0-9]*&')"
