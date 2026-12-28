@@ -1,19 +1,19 @@
 pkgbase = wayfire-plugins-extra
 	pkgdesc = Additional plugins for Wayfire
-	pkgver = 0.10.0
-	pkgrel = 2
+	pkgver = 0.11.2
+	pkgrel = 1
 	url = https://wayfire.org
 	arch = x86_64
 	license = MIT
 	makedepends = boost
 	makedepends = meson
 	makedepends = ninja
-	makedepends = nlohmann-json
+	makedepends = yyjson
 	makedepends = glm
 	makedepends = git
 	makedepends = vulkan-headers
 	makedepends = wayland-protocols
-	depends = wayfire>=0.10
+	depends = wayfire>=0.11
 	depends = cairo
 	depends = glibmm
 	depends = iio-sensor-proxy
@@ -21,8 +21,8 @@ pkgbase = wayfire-plugins-extra
 	conflicts = wayfire-plugins-focus-request
 	conflicts = wayfire-plugins-windecor
 	conflicts = wayfire-plugins-shadows-git
-	source = https://github.com/WayfireWM/wayfire-plugins-extra/releases/download/v0.10.0/wayfire-plugins-extra-0.10.0.tar.xz
-	sha256sums = 52704f13a6a59c106d6fb69e79aa8c57dadcea98f91e097df72478dd311a15e6
-	b2sums = 18cf7da7dff2be95cdbd104789f8bed0675aed05295ebacefd24503bad5abba84e0ed0b873de97dbf7916dc8607ab7ad41f2ac03b3b2ed2708beaa7b7eb14905
+	source = https://github.com/WayfireWM/wayfire-plugins-extra/releases/download/v0.11.2/wayfire-plugins-extra-0.11.2.tar.xz
+	sha256sums = 2c8be09911049c36e9871c7b359d7b47c3eed608e5b0df4401ebe3bb3da89eb5
+	b2sums = 0dc481edfa788768386d0663d3064f37fdae3c4a642e77038c55fa0c57e48243bb1dad32541d6934a9617d41369c3eb0d5bb23a3da501f239e5e48d4ce2995bf
 
 pkgname = wayfire-plugins-extra
