@@ -1,6 +1,7 @@
 makedepends+=(
   'git'
   'libxcrypt-compat'
+  'nodejs'
 )
 
 provides=('feishin')
