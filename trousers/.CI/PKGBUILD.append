@@ -1,0 +1,9 @@
+# OpenSSL 4: ASN1_STRING is opaque
+eval "_orig_$(declare -f prepare)"
+
+prepare() {
+  (_orig_prepare)
+
+  sed -i 's/tssBlob->blob->data/ASN1_STRING_get0_data(tssBlob->blob)/' \
+    "${srcdir}/${pkgname}-${pkgver}/src/tspi/tspi_asn1.c"
+}
