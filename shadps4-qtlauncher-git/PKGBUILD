@@ -2,7 +2,7 @@
 
 _pkgname="shadps4-qtlauncher"
 pkgname="$_pkgname-git"
-pkgver=r425.100ec89
+pkgver=r443.3bf20a1
 pkgrel=1
 pkgdesc="Qt-based launcher for shadps4 emulator"
 url="https://github.com/shadps4-emu/shadps4-qtlauncher"
@@ -13,6 +13,7 @@ depends=(
   'hicolor-icon-theme'
   'libfmt.so'
   'libzarchive.so' # zarchive
+  'libzstd.so'     # zstd
   'qt6-base'
   'qt6-multimedia'
   'sdl3'
@@ -58,12 +59,11 @@ prepare() {
   sed -e '1i list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")' -i CMakeLists.txt
 
   # fix zarchive/zstd
-  sed -E -e '/add_subdirectory\(externals/i find_package(ZArchive MODULE)' -i CMakeLists.txt
-
   sed -E \
-    -e '/TARGET/s& zarchive\)& ZArchive::zarchive)&' \
-    -e '/add_subdirectory\(zstd/d' \
-    -i externals/CMakeLists.txt
+    -e '/add_subdirectory\(externals/i find_package(ZArchive REQUIRED MODULE)' \
+    -e '/add_subdirectory\(externals/i find_package(zstd REQUIRED CONFIG)' \
+    -e 's&PkgConfig::ZSTD&zstd::libzstd&' \
+    -i CMakeLists.txt
 
   install -Dm644 /dev/stdin cmake/FindZArchive.cmake << END
 find_package(PkgConfig QUIET)

@@ -1,6 +1,6 @@
 pkgbase = shadps4-qtlauncher-git
 	pkgdesc = Qt-based launcher for shadps4 emulator
-	pkgver = r425.100ec89
+	pkgver = r443.3bf20a1
 	pkgrel = 1
 	url = https://github.com/shadps4-emu/shadps4-qtlauncher
 	arch = x86_64
@@ -18,6 +18,7 @@ pkgbase = shadps4-qtlauncher-git
 	depends = hicolor-icon-theme
 	depends = libfmt.so
 	depends = libzarchive.so
+	depends = libzstd.so
 	depends = qt6-base
 	depends = qt6-multimedia
 	depends = sdl3
