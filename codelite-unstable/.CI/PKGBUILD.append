@@ -1,0 +1,13 @@
+# wxWidgets 3.4: backport of eranif/codelite 266c2cddc34339dcef29423b8858c0d33f3ba9d9
+eval "_orig_$(declare -f prepare)"
+
+prepare() {
+  (_orig_prepare)
+
+  cd "${srcdir}/${_pkg_name_ident}/Plugins/CodeFormatter"
+  sed -i '/void SetCommand(const wxArrayString& command)/d' GenericFormatter.hpp
+  sed -i \
+    -e 's/{ SetCommand(to_wx_array(command)); }/{ m_command = to_wx_array(command); }/' \
+    -e 's/^    SetCommand(StringUtils::BuildCommandArrayFromString(command));/    m_command = StringUtils::BuildCommandArrayFromString(command);/' \
+    GenericFormatter.cpp
+}
