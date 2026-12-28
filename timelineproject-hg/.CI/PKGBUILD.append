@@ -1,0 +1,3 @@
+# upstream moved from SourceForge to its own server
+url="https://projects.rickardlindberg.me/timeline/"
+source[0]="${pkgname%-hg}::hg+static-http://projects.rickardlindberg.me/scm/timeline"
