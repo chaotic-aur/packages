@@ -1,0 +1,2 @@
+# upstream fixed the objtool failure of the VPMADT032 loader, the patch no longer applies
+eval "$(declare -f prepare | sed '/arch-kernel-compat\.patch/d')"
