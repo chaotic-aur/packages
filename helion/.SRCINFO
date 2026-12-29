@@ -1,15 +1,16 @@
 pkgbase = helion
 	pkgdesc = A modern Doom FPS engine, made with C# and GPU usage in mind
 	pkgver = 1.1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Helion-Engine/Helion
 	arch = x86_64
 	license = GPL-3.0-or-later
-	makedepends = dotnet-sdk>=10.0
+	makedepends = dotnet-sdk=10.0
 	makedepends = clang
 	depends = libsndfile
 	depends = mpg123
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = alsa-lib
 	depends = glibc
 	depends = glib2
