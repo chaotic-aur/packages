@@ -30,7 +30,8 @@ git clone --depth=1 "$TOOLS_REPO" "$TMPDIR/template" -b "main"
 
 trap "git reset --hard $CURRENT_REV" ERR
 
-rsync -a --verbose --delete --include ".tools/update-tools.sh" \
+rsync -a --verbose --delete --exclude ".gitlab-ci-local-*.yml" \
+    --include ".tools/update-tools.sh" \
     --include ".cz.yaml" \
     --include ".editorconfig" \
     --include ".envrc" \
