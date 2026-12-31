@@ -2,7 +2,7 @@
 # Contributor: Luca Weiss <luca (at) z3ntu (dot) xyz>
 
 pkgname=polychromatic
-pkgver=0.9.8
+pkgver=0.9.9
 pkgrel=1
 pkgdesc='RGB lighting management front-end application for OpenRazer'
 arch=('any')
@@ -26,7 +26,7 @@ makedepends=(
   ninja
 )
 source=("$pkgname-v$pkgver.tar.gz::https://github.com/polychromatic/polychromatic/archive/v$pkgver.tar.gz")
-sha512sums=('ad7a47c83eb23193b7e0f01ae66ff37d30e557e4816be5c16cc6e1048e0adb15cd970e40b983b9d70d29525febac566f4a4a87565b5b2a2737dd4a3e41a18488')
+sha512sums=('85914565a8a40e11b8d795b3630cf0d295ddae713080d78d4bc16d4230a8ed85cf30422d345e3b0568ed46bd9f464198cbc55be472f918e618fe322a71670c1b')
 
 build() {
   arch-meson $pkgname-$pkgver build
