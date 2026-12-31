@@ -1,8 +1,0 @@
-# git.pika-os.com returns 403 for archive downloads, git clones still work
-makedepends+=('git')
-source=("$pkgname-$pkgver::git+$url.git#tag=v$pkgver")
-sha256sums=('SKIP')
-unset noextract
-
-# no tarball to unpack
-eval "$(declare -f prepare | sed -E '/mkdir -p|bsdtar/d')"
